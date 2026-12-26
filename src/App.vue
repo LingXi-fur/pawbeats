@@ -40,7 +40,8 @@ const { t, isZh, toggleLocale } = useLocale()
 const LOGO_URL = `${import.meta.env.BASE_URL}favicon.svg`
 const REPO_URL = 'https://github.com/LingXi-fur/pawbeats'
 const DISCUSSIONS_URL = `${REPO_URL}/discussions`
-const ISSUES_URL = `${REPO_URL}/issues/new/choose`
+const FEEDBACK_URL = 'https://lingxi-fur.github.io/?app=pawbeats#feedback'
+const HUB_URL = 'https://lingxi-fur.github.io/'
 
 function loadInitialSong(): BeatSongState {
   if (typeof window !== 'undefined') {
@@ -507,7 +508,7 @@ onUnmounted(() => {
           {{ t('免费开源 · MIT License · 100% 浏览器纯 Web Audio 合成与 WAV 导出', 'Free & Open Source · MIT · Pure Web Audio Synthesis & WAV Export') }}
         </p>
         <div class="flex flex-wrap items-center gap-3">
-          <a :href="ISSUES_URL" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-amber-400 hover:underline">
+          <a :href="FEEDBACK_URL" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-amber-400 hover:underline">
             <Sparkles class="w-3.5 h-3.5" />
             {{ t('反馈 / 许愿新乐手', 'Feedback / Request') }}
           </a>
@@ -517,8 +518,8 @@ onUnmounted(() => {
             {{ t('神曲晒歌区', 'Discussions') }}
           </a>
           <span class="text-zinc-700">·</span>
-          <a href="https://github.com/LingXi-fur" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300">
-            🐾 {{ t('全部 Furry 开源项目', 'All Furry Projects') }}
+          <a :href="HUB_URL" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300">
+            🐾 {{ t('全部 Furry 开源总站', 'All Furry Apps Hub') }}
           </a>
         </div>
       </div>
