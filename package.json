@@ -1,0 +1,40 @@
+{
+  "name": "pawbeats",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "PawBeats · 毛毛节奏乐队 — 免费开源、100% 浏览器纯 Web Audio 合成的 Furry 萌宠互动编曲音乐盒（5只动效毛毛随节拍蹦迪、五声音阶怎么点都好听、一键导出 WAV 背景音乐与分享神曲链接）",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run --maxWorkers=2",
+    "typecheck": "vue-tsc -b --noEmit"
+  },
+  "keywords": [
+    "furry",
+    "incredibox",
+    "beatmaker",
+    "sequencer",
+    "web-audio",
+    "synthesizer",
+    "music-game",
+    "vue3",
+    "typescript"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "jszip": "^3.10.1",
+    "lucide-vue-next": "^0.511.0",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.4",
+    "@vitejs/plugin-vue": "^5.2.3",
+    "tailwindcss": "^4.1.4",
+    "typescript": "~5.8.2",
+    "vite": "^6.3.2",
+    "vitest": "^3.1.2",
+    "vue-tsc": "^2.2.8"
+  }
+}

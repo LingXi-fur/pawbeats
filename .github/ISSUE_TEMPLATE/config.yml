@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 💬 PawBeats 神曲分享与晒歌区 (Discussions)
+    url: https://github.com/LingXi-fur/pawbeats/discussions
+    about: 把你编出来的洗脑毛毛神曲链接贴过来给大家听听！
+  - name: 🌐 在线打开 PawBeats
+    url: https://lingxi-fur.github.io/pawbeats/
+    about: 打开浏览器即刻组团蹦迪
+  - name: 🐾 查看同作者 Furry 开源全家桶
+    url: https://github.com/LingXi-fur
+    about: FurKit / PawBoard / PawTuber / FurDex / PawBeats
