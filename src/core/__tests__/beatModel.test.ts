@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { encodeFloat32StereoToWavBuffer } from '../audioEngine'
 import {
   buildSongShareUrl,
+  computeTapBpm,
   decodeSongFromToken,
   encodeSongToToken,
   generateRandomGroove,
@@ -11,13 +12,15 @@ import {
 } from '../beatModel'
 
 describe('PawBeats beatModel & PCM WAV encoder', () => {
-  it('ships 4 catchy built-in song presets with valid 5x16 step grids', () => {
-    expect(SONG_PRESETS).toHaveLength(4)
+  it('ships 6 catchy built-in song presets with valid 5x16 step grids and accurate tap tempo', () => {
+    expect(SONG_PRESETS).toHaveLength(6)
     for (const p of SONG_PRESETS) {
       for (const id of TRACK_IDS) {
         expect(p.song.grid[id]).toHaveLength(STEPS_COUNT)
       }
     }
+    expect(computeTapBpm([0, 500, 1000, 1500])).toBe(120)
+    expect(computeTapBpm([0])).toBeNull()
   })
 
   it('round-trips custom beat patterns through URL-safe share tokens', () => {

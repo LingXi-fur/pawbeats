@@ -22,6 +22,7 @@ import {
   BAND_MEMBERS,
   buildSongShareUrl,
   cloneSong,
+  computeTapBpm,
   createEmptyGrid,
   decodeSongFromToken,
   generateRandomGroove,
@@ -239,6 +240,19 @@ const activePadCount = computed(() =>
   TRACK_IDS.reduce((sum, id) => sum + song.grid[id].filter((v) => v > 0).length, 0),
 )
 
+const tapHistory: number[] = []
+function handleTapTempo() {
+  const now = performance.now()
+  if (tapHistory.length > 0 && now - tapHistory[tapHistory.length - 1] > 2000) {
+    tapHistory.length = 0
+  }
+  tapHistory.push(now)
+  const detected = computeTapBpm(tapHistory)
+  if (detected !== null) {
+    song.bpm = detected
+  }
+}
+
 // Keyboard Space to play/pause + A/S/D/F/G to jam live Fox Lead pentatonic notes!
 function onKeydown(e: KeyboardEvent) {
   const target = e.target as HTMLElement | null
@@ -277,7 +291,7 @@ onUnmounted(() => {
             <div class="flex items-center gap-1.5">
               <span class="font-extrabold text-base tracking-tight text-white">PawBeats</span>
               <span class="text-[11px] font-bold text-amber-300 bg-amber-500/15 border border-amber-400/30 px-1.5 py-0.5 rounded-md">
-                v1.0
+                v1.1
               </span>
             </div>
             <p class="text-[11px] text-zinc-400 hidden sm:block">
@@ -395,6 +409,15 @@ onUnmounted(() => {
               <span class="font-mono font-extrabold text-amber-300 w-8">{{ song.bpm }}</span>
             </label>
 
+            <button
+              type="button"
+              class="px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-amber-400 text-xs font-extrabold text-amber-300 cursor-pointer active:scale-95 transition"
+              :title="t('连续点击按节拍自动测算 BPM', 'Tap repeatedly to set BPM')"
+              @click="handleTapTempo"
+            >
+              🥁 {{ t('Tap 测速', 'Tap BPM') }}
+            </button>
+
             <select
               v-model="song.scale"
               class="px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-bold text-zinc-200 focus:outline-none cursor-pointer"
@@ -504,7 +527,7 @@ onUnmounted(() => {
     <footer class="border-t border-zinc-800/80 bg-zinc-950/90 mt-6">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-400">
         <p>
-          🎵 <strong class="text-white">PawBeats v1.0</strong> —
+          🎵 <strong class="text-white">PawBeats v1.1</strong> —
           {{ t('免费开源 · MIT License · 100% 浏览器纯 Web Audio 合成与 WAV 导出', 'Free & Open Source · MIT · Pure Web Audio Synthesis & WAV Export') }}
         </p>
         <div class="flex flex-wrap items-center gap-3">

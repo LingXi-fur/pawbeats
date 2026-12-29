@@ -221,7 +221,66 @@ export const SONG_PRESETS: SongPreset[] = [
       },
     },
   },
+  {
+    id: 'furcon-rave',
+    emoji: '🔥',
+    zhName: '兽聚电音夜场 Rave',
+    enName: 'Furcon Midnight Rave',
+    song: {
+      title: '兽聚电音夜场 Rave',
+      bpm: 132,
+      scale: 'cyber-minor',
+      muted: { kick: false, bass: false, lead: false, arp: false, perc: false },
+      grid: {
+        kick: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 1],
+        bass: [0, 1, 1, 0, 0, 3, 3, 0, 0, 4, 4, 0, 0, 5, 3, 2],
+        lead: [5, 0, 5, 3, 0, 4, 5, 0, 3, 0, 2, 3, 5, 0, 4, 0],
+        arp:  [1, 5, 3, 5, 1, 5, 4, 5, 2, 5, 3, 5, 4, 5, 3, 2],
+        perc: [0, 0, 1, 0, 2, 0, 1, 1, 0, 0, 1, 0, 2, 1, 1, 2],
+      },
+    },
+  },
+  {
+    id: 'fluff-lullaby',
+    emoji: '🌙',
+    zhName: '绒绒晚安八音盒',
+    enName: 'Fluffy Lullaby Box',
+    song: {
+      title: '绒绒晚安八音盒',
+      bpm: 84,
+      scale: 'kawaii-jp',
+      muted: { kick: true, bass: false, lead: false, arp: false, perc: true },
+      grid: {
+        kick: [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+        bass: [1, 0, 0, 0, 3, 0, 0, 0, 4, 0, 0, 0, 2, 0, 0, 0],
+        lead: [5, 0, 3, 0, 4, 0, 2, 0, 3, 0, 1, 0, 2, 0, 0, 0],
+        arp:  [1, 0, 3, 0, 5, 0, 3, 0, 2, 0, 4, 0, 5, 0, 3, 0],
+        perc: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+      },
+    },
+  },
 ]
+
+/**
+ * Compute clamped BPM (72..160) from a series of recent tap timestamps in milliseconds.
+ */
+export function computeTapBpm(timestampsMs: number[]): number | null {
+  if (timestampsMs.length < 2) return null
+  const recent = timestampsMs.slice(-6)
+  let totalDelta = 0
+  let count = 0
+  for (let i = 1; i < recent.length; i++) {
+    const dt = recent[i] - recent[i - 1]
+    if (dt >= 250 && dt <= 2000) {
+      totalDelta += dt
+      count++
+    }
+  }
+  if (count === 0) return null
+  const avgMs = totalDelta / count
+  const bpm = Math.round(60000 / avgMs)
+  return Math.max(72, Math.min(160, bpm))
+}
 
 export function cloneSong(song: BeatSongState): BeatSongState {
   return {
