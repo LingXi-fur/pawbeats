@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import type { BandMemberMeta } from '../core/beatModel'
+import { SHORT_LABELS, type BandMemberMeta } from '../core/beatModel'
+
+import { useLocale } from '../i18n'
+const { t } = useLocale()
 
 defineProps<{
   member: BandMemberMeta
@@ -24,6 +27,8 @@ const emit = defineEmits<{
           ? 'bg-zinc-900/95 border-white/40 shadow-[0_0_28px_rgba(255,255,255,0.12)]'
           : 'bg-zinc-900/70 border-zinc-800 hover:border-zinc-600'
     "
+    :aria-pressed="muted"
+    :aria-label="[t(member.zhName, member.enName), muted ? t('恢复', 'Unmute') : t('静音', 'Mute')].join(' ')"
     @click="emit('toggleMute')"
   >
     <!-- Neon Beat Halo behind character -->
@@ -176,9 +181,10 @@ const emit = defineEmits<{
 
     <!-- Label -->
     <div class="text-center leading-tight">
-      <p class="text-xs font-extrabold text-white">{{ member.zhName }}</p>
+      <p class="text-xs font-extrabold text-white"><span class="long-name">{{ t(member.zhName, member.enName) }}</span><span class="short-name">{{ t(SHORT_LABELS[member.id][0], SHORT_LABELS[member.id][1]) }}</span></p>
       <p class="text-[10px] font-semibold mt-0.5" :style="{ color: muted ? '#71717A' : member.accentColor }">
-        {{ muted ? '💤 静音 (点我唤醒)' : member.roleZh }}
+        <span v-if="muted">{{ t('已静音', 'Muted') }}</span>
+        <template v-else><span class="long-name">{{ t(member.roleZh, member.roleEn) }}</span><span class="short-name">{{ t(SHORT_LABELS[member.id][2], SHORT_LABELS[member.id][3]) }}</span></template>
       </p>
     </div>
   </button>

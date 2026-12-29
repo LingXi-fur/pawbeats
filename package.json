@@ -1,6 +1,6 @@
 {
   "name": "pawbeats",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": false,
   "type": "module",
   "description": "PawBeats · 毛毛节奏乐队 — 免费开源、100% 浏览器纯 Web Audio 合成的 Furry 萌宠互动编曲音乐盒（5只动效毛毛随节拍蹦迪、五声音阶怎么点都好听、一键导出 WAV 背景音乐与分享神曲链接）",

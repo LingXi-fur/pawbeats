@@ -2,6 +2,14 @@ export type TrackId = 'kick' | 'bass' | 'lead' | 'arp' | 'perc'
 
 export type ScaleId = 'happy-major' | 'kawaii-jp' | 'dreamy-aurora' | 'cyber-minor'
 
+export const SHORT_LABELS: Record<TrackId, [string, string, string, string]> = {
+  kick: ['阿柴', 'Shiba', '鼓手', 'Drums'],
+  bass: ['星云狼', 'Wolf', '贝斯', 'Bass'],
+  lead: ['白茶狐', 'Fox', '主唱', 'Lead'],
+  arp: ['奶糖兔', 'Bunny', '星铃', 'Bells'],
+  perc: ['青柠龙', 'Dragon', '节奏', 'Hats'],
+}
+
 export interface BandMemberMeta {
   id: TrackId
   species: 'shiba' | 'wolf' | 'fox' | 'bunny' | 'dragon'
@@ -279,7 +287,7 @@ export function computeTapBpm(timestampsMs: number[]): number | null {
   if (count === 0) return null
   const avgMs = totalDelta / count
   const bpm = Math.round(60000 / avgMs)
-  return Math.max(72, Math.min(160, bpm))
+  return Math.max(60, Math.min(180, bpm))
 }
 
 export function cloneSong(song: BeatSongState): BeatSongState {
@@ -361,6 +369,7 @@ export function encodeSongToToken(song: BeatSongState): string {
     t: song.title.slice(0, 28),
     b: Math.max(60, Math.min(180, Math.round(song.bpm))),
     sc: song.scale,
+    m: TRACK_IDS.reduce((mask, id, i) => mask | (Number(song.muted[id]) << i), 0),
     g: TRACK_IDS.map((id) => song.grid[id].join('')),
   }
   return toBase64Url(JSON.stringify(compact))
@@ -374,28 +383,31 @@ export function decodeSongFromToken(token: string): BeatSongState | null {
       b?: number
       sc?: string
       g?: string[]
+      m?: number
     }
     if (!parsed || !Array.isArray(parsed.g) || parsed.g.length !== TRACK_IDS.length) return null
 
-    const scale: ScaleId =
-      parsed.sc && parsed.sc in SCALE_DEFINITIONS ? (parsed.sc as ScaleId) : 'happy-major'
-    const bpm = Math.max(60, Math.min(180, Number(parsed.b) || 120))
+    if (typeof parsed.sc !== 'string' || !Object.prototype.hasOwnProperty.call(SCALE_DEFINITIONS, parsed.sc)) return null
+    if (!Number.isFinite(parsed.b) || (parsed.m !== undefined &&
+        (!Number.isInteger(parsed.m) || parsed.m < 0 || parsed.m >= (1 << TRACK_IDS.length)))) return null
+    const scale = parsed.sc as ScaleId
+    const bpm = Math.max(60, Math.min(180, Math.round(parsed.b!)))
+    const muted = {} as Record<TrackId, boolean>
     const grid = createEmptyGrid()
-
-    TRACK_IDS.forEach((id, idx) => {
-      const rowStr = String(parsed.g![idx] || '')
-      const maxVal = BAND_MEMBERS[idx].maxStepVal
-      for (let s = 0; s < STEPS_COUNT; s++) {
-        const val = parseInt(rowStr[s] || '0', 10)
-        grid[id][s] = Number.isNaN(val) ? 0 : Math.max(0, Math.min(maxVal, val))
-      }
-    })
+    for (const [idx, id] of TRACK_IDS.entries()) {
+      const row = parsed.g[idx]
+      if (typeof row !== 'string' || row.length !== STEPS_COUNT || !/^\d+$/.test(row)) return null
+      const values = Array.from(row, Number)
+      if (values.some(v => v > BAND_MEMBERS[idx].maxStepVal)) return null
+      grid[id] = values
+      muted[id] = !!((parsed.m ?? 0) & (1 << idx))
+    }
 
     return {
-      title: typeof parsed.t === 'string' && parsed.t.trim() ? parsed.t.slice(0, 28) : '分享的毛毛节拍',
+      title: typeof parsed.t === 'string' ? parsed.t.slice(0, 28) : '分享的毛毛节拍',
       bpm,
       scale,
-      muted: { kick: false, bass: false, lead: false, arp: false, perc: false },
+      muted,
       grid,
     }
   } catch {

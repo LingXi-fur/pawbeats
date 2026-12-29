@@ -1,1 +1,43 @@
 @import "tailwindcss";
+
+.edit-bar {display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+.edit-bar button,.practice button,.beat {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  border:1px solid #3f3f46; background:#18181b; border-radius:10px;
+  padding:8px 10px; min-height:38px; font-size:12px; font-weight:700;
+}
+.edit-bar button,.practice button{cursor:pointer}
+.edit-bar button:disabled {opacity:.42;cursor:default}
+.edit-bar button:hover:enabled,.practice button:hover {border-color:#fbbf24}
+.edit-bar button[aria-pressed=true], .practice button[aria-pressed=true],.beat.lit {
+  color:#18181b; background:#fbbf24; border-color:#fbbf24
+}
+.edit-bar button.playing {box-shadow:0 0 0 2px #fff}
+.beat {flex:1; padding:0; min-height:30px; max-width:80px; color:#a1a1aa}
+.pad-row {display:grid;gap:6px;grid-template-columns:140px repeat(var(--columns),minmax(0,1fr))}
+.pad-row button {min-width:0; touch-action:manipulation}
+.short-name {display:none}
+@media(max-width:899px){
+  .long-name {display:none}
+  .short-name {display:inline}
+  .pad-row {grid-template-columns:104px repeat(var(--columns),minmax(0,1fr));gap:4px}
+  .players button {min-width:0;padding:6px 1px; border-radius:14px; gap:4px}
+  .players button>div.relative {width:min(13vw,86px);height:auto;aspect-ratio:1}
+  .players button>div.absolute,.players button>span {display:none}
+  .players button .text-center{min-width:0;width:100%}
+  .players p {font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .players p+p{font-size:10px}
+  .edit-bar button {flex:1 0 auto; padding-inline:7px}
+}
+@media(max-width:389px){
+  .pad-row {grid-template-columns:83px repeat(var(--columns),minmax(0,1fr))}
+  .pad-row button:first-child {padding-inline:6px;gap:2px}
+  header>.max-w-7xl {padding-inline:10px;gap:4px}
+  header img {width:26px;height:26px}
+  header button {padding-inline:7px}
+  .practice button {padding-inline:7px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .players *, .pad-row button {transition:none!important;transform:none!important;scale:none!important}
+  .players button>span {display:none}
+}
