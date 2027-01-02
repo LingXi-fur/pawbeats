@@ -1,0 +1,15 @@
+{
+  "name": "PawBeats · 毛毛节奏乐队",
+  "short_name": "PawBeats",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090910",
+  "theme_color": "#090910",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

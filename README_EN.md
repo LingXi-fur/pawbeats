@@ -28,4 +28,4 @@ Save a .pawbeats.json project before closing. Review the title and BPM before re
 - **💾 Real 44.1kHz Stereo `.wav` Offline Export**: Save your own work locally.
 - **🔗 Zero-Backend Shareable Song URLs (`#s=...`)**.
 
-MIT License · Explore the full **[LingXi-fur Furry Open-Source Suite](https://github.com/LingXi-fur)**.
+MIT License · Explore all 11 local-first tools at **[LingXi Furry Hub](https://lingxi-fur.github.io/)**.
